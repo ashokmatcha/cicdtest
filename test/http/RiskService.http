@@ -1,0 +1,171 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Risks
+# @name Risks_GET
+GET {{server}}/odata/v4/service/risk/Risks
+Authorization: Basic {{username}}:{{password}}
+
+
+### Risks Drafts GET
+# @name Risks_Drafts_GET
+GET {{server}}/odata/v4/service/risk/Risks?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Risks Draft POST
+# @name Risks_Draft_POST
+POST {{server}}/odata/v4/service/risk/Risks
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "title-29320804",
+  "owner": "owner-29320804",
+  "prio": {
+    "code": "M"
+  },
+  "descr": "descr-29320804",
+  "miti": {
+    "ID": "29552145-0b44-491a-85b0-dbbc7afa96d6"
+  },
+  "impact": 22,
+  "bp": {
+    "BusinessPartner": "s-19875296"
+  },
+  "createdAt": "2011-03-24T00:00:00.000Z",
+  "createdBy": "createdBy.hgg2s@example.net",
+  "modifiedAt": "2001-06-15T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.hgg2s@example.org"
+}
+
+
+### Result from POST request above
+@draftID={{Risks_Draft_POST.response.body.$.ID}}
+
+
+### Risks Draft PATCH
+# @name Risks_Draft_Patch
+PATCH {{server}}/odata/v4/service/risk/Risks(ID={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "title": "title-29320804",
+  "owner": "owner-29320804",
+  "prio": {
+    "code": "M"
+  },
+  "descr": "descr-29320804",
+  "miti": {
+    "ID": "29552145-0b44-491a-85b0-dbbc7afa96d6"
+  },
+  "impact": 22,
+  "bp": {
+    "BusinessPartner": "s-19875296"
+  },
+  "createdAt": "2011-03-24T00:00:00.000Z",
+  "createdBy": "createdBy.hgg2s@example.net",
+  "modifiedAt": "2001-06-15T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.hgg2s@example.org"
+}
+
+
+### Risks Draft Prepare
+# @name Risks_Draft_Prepare
+POST {{server}}/odata/v4/service/risk/Risks(ID={{draftID}},IsActiveEntity=false)/RiskService.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Risks Draft Activate
+# @name Risks_Draft_Activate
+POST {{server}}/odata/v4/service/risk/Risks(ID={{draftID}},IsActiveEntity=false)/RiskService.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Priority
+# @name Priority_GET
+GET {{server}}/odata/v4/service/risk/Priority
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mitigations
+# @name Mitigations_GET
+GET {{server}}/odata/v4/service/risk/Mitigations
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mitigations Drafts GET
+# @name Mitigations_Drafts_GET
+GET {{server}}/odata/v4/service/risk/Mitigations?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mitigations Draft POST
+# @name Mitigations_Draft_POST
+POST {{server}}/odata/v4/service/risk/Mitigations
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "descr": "descr-2955214",
+  "owner": "owner-2955214",
+  "timeline": "timeline-2955214",
+  "createdAt": "2019-01-01T00:00:00.000Z",
+  "createdBy": "createdBy.1rc9a@example.net",
+  "modifiedAt": "2004-12-21T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.1rc9a@example.com"
+}
+
+
+### Result from POST request above
+@draftID={{Mitigations_Draft_POST.response.body.$.ID}}
+
+
+### Mitigations Draft PATCH
+# @name Mitigations_Draft_Patch
+PATCH {{server}}/odata/v4/service/risk/Mitigations(ID={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "descr": "descr-2955214",
+  "owner": "owner-2955214",
+  "timeline": "timeline-2955214",
+  "createdAt": "2019-01-01T00:00:00.000Z",
+  "createdBy": "createdBy.1rc9a@example.net",
+  "modifiedAt": "2004-12-21T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.1rc9a@example.com"
+}
+
+
+### Mitigations Draft Prepare
+# @name Mitigations_Draft_Prepare
+POST {{server}}/odata/v4/service/risk/Mitigations(ID={{draftID}},IsActiveEntity=false)/RiskService.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Mitigations Draft Activate
+# @name Mitigations_Draft_Activate
+POST {{server}}/odata/v4/service/risk/Mitigations(ID={{draftID}},IsActiveEntity=false)/RiskService.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### BusinessPartners
+# @name BusinessPartners_GET
+GET {{server}}/odata/v4/service/risk/BusinessPartners
+Authorization: Basic {{username}}:{{password}}
